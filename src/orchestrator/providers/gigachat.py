@@ -20,7 +20,7 @@ Example:
     config = ProviderConfig(
         name="gigachat-prod",
         api_key="your_authorization_key_here",
-        base_url="https://gigachat.devices.sberbank.ru/api/v1",
+        base_url="https://api.giga.chat/v1",
         timeout=60,
         max_retries=3,
         model="GigaChat",
@@ -105,7 +105,7 @@ class GigaChatProvider(BaseProvider):
 
     # OAuth2 and API constants
     OAUTH_URL: str = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
-    DEFAULT_BASE_URL: str = "https://gigachat.devices.sberbank.ru/api/v1"
+    DEFAULT_BASE_URL: str = "https://api.giga.chat/v1"
     DEFAULT_SCOPE: str = "GIGACHAT_API_PERS"
     DEFAULT_MODEL: str = "GigaChat"
 
@@ -270,18 +270,22 @@ class GigaChatProvider(BaseProvider):
         scope: str = "GIGACHAT_API_PERS",
         verify_ssl: bool = True,
         timeout: float = 10.0,
+        base_url: str | None = None,
+        oauth_url: str | None = None,
     ) -> dict[str, Any]:
         """Validate GigaChat API key (class method for validators).
 
         This method performs OAuth2 authentication using **Basic authentication**
         with the provided API key (Base64-encoded authorization key) and validates
-        access to the /api/v1/models endpoint.
+        access to the /v1/models endpoint.
 
         Args:
             api_key: Authorization key (Base64-encoded, from GigaChat Studio)
             scope: GigaChat scope (GIGACHAT_API_PERS/B2B/CORP)
             verify_ssl: Verify SSL certificates (default: True)
             timeout: Request timeout in seconds (default: 10.0)
+            base_url: GigaChat API base URL (default: :data:`DEFAULT_BASE_URL`)
+            oauth_url: OAuth2 token endpoint (default: :data:`OAUTH_URL`)
 
         Returns:
             dict with keys:
@@ -301,8 +305,8 @@ class GigaChatProvider(BaseProvider):
         if not scope:
             raise ValueError("scope cannot be empty")
 
-        # Step 1: Get OAuth2 access token
-        oauth_url = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
+        api_base = (base_url or cls.DEFAULT_BASE_URL).rstrip("/")
+        token_url = oauth_url or cls.OAUTH_URL
 
         async with httpx.AsyncClient(timeout=timeout, verify=verify_ssl) as client:
             headers = {
@@ -313,7 +317,7 @@ class GigaChatProvider(BaseProvider):
             data = {"scope": scope}
 
             try:
-                response = await client.post(oauth_url, headers=headers, data=data)
+                response = await client.post(token_url, headers=headers, data=data)
 
                 if response.status_code == 401:
                     return {
@@ -341,8 +345,8 @@ class GigaChatProvider(BaseProvider):
                 token_data = response.json()
                 access_token = token_data["access_token"]
 
-                # Step 2: Validate access to /api/v1/models
-                models_url = "https://gigachat.devices.sberbank.ru/api/v1/models"
+                # Step 2: Validate access to /v1/models
+                models_url = f"{api_base}/models"
                 models_response = await client.get(
                     models_url,
                     headers={"Authorization": f"Bearer {access_token}"},
@@ -412,7 +416,7 @@ class GigaChatProvider(BaseProvider):
         This method implements the main text generation functionality:
         1. Ensures valid OAuth2 access token
         2. Prepares API request with model, messages, and generation parameters
-        3. Sends POST request to /api/v1/chat/completions
+        3. Sends POST request to /v1/chat/completions
         4. Handles token expiration (401) with automatic refresh and retry
         5. Parses response and returns generated text
 

@@ -24,7 +24,7 @@ class TestGigaChatValidator:
         # Mock /models response
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -66,7 +66,7 @@ class TestGigaChatValidator:
 
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -92,7 +92,7 @@ class TestGigaChatValidator:
 
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=429,
         )
 
@@ -146,7 +146,7 @@ class TestGigaChatValidator:
 
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -166,7 +166,7 @@ class TestGigaChatValidator:
 
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -188,7 +188,7 @@ class TestGigaChatValidator:
 
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=500,
             json={"message": "Internal server error"},
         )
@@ -213,7 +213,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -241,7 +241,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -255,7 +255,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -282,7 +282,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -296,7 +296,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -310,7 +310,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -340,7 +340,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -354,7 +354,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -368,7 +368,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -416,7 +416,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -430,7 +430,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=429,
         )
 
@@ -475,7 +475,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -505,7 +505,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -538,7 +538,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -571,7 +571,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope PERS not valid"},
         )
@@ -585,7 +585,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope B2B not valid"},
         )
@@ -599,7 +599,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope CORP not valid"},
         )
@@ -629,7 +629,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -643,7 +643,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -669,7 +669,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
@@ -683,7 +683,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=200,
             json={"data": [{"id": "GigaChat"}]},
         )
@@ -716,7 +716,7 @@ class TestGigaChatValidator:
         )
         httpx_mock.add_response(
             method="GET",
-            url="https://gigachat.devices.sberbank.ru/api/v1/models",
+            url="https://api.giga.chat/v1/models",
             status_code=400,
             json={"code": 7, "message": "Scope mismatch"},
         )
