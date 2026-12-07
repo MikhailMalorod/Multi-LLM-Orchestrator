@@ -21,7 +21,7 @@ class GigaChatValidator(BaseValidator):
     
     This validator checks if a GigaChat authorization key is valid
     by performing OAuth2 authentication and verifying access to
-    the /api/v1/models endpoint.
+    the /v1/models endpoint.
     
     Supports two modes:
     - **Known scope** (v0.8.0): Pass scope explicitly for fast validation (1 request)
@@ -30,6 +30,7 @@ class GigaChatValidator(BaseValidator):
     Attributes:
         timeout: HTTP request timeout in seconds (default: 10.0)
         verify_ssl: Verify SSL certificates (default: True)
+        base_url: GigaChat API base URL (default: GigaChatProvider.DEFAULT_BASE_URL)
     
     Example:
         ```python
@@ -52,16 +53,23 @@ class GigaChatValidator(BaseValidator):
         ```
     """
 
-    def __init__(self, timeout: float = 10.0, verify_ssl: bool = True) -> None:
+    def __init__(
+        self,
+        timeout: float = 10.0,
+        verify_ssl: bool = True,
+        base_url: str | None = None,
+    ) -> None:
         """Initialize GigaChat validator.
         
         Args:
             timeout: HTTP request timeout in seconds (default: 10.0)
             verify_ssl: Verify SSL certificates (default: True)
                 Set to False for Russian CA certificates (development only)
+            base_url: GigaChat API base URL override (optional)
         """
         super().__init__(timeout=timeout)
         self.verify_ssl = verify_ssl
+        self.base_url = base_url
 
     async def validate(
         self,
@@ -156,6 +164,7 @@ class GigaChatValidator(BaseValidator):
                 scope=scope,
                 verify_ssl=verify_ssl,
                 timeout=self.timeout,
+                base_url=self.base_url,
             )
 
             if not auth_result["valid"]:
@@ -248,6 +257,7 @@ class GigaChatValidator(BaseValidator):
                     scope=scope,
                     verify_ssl=verify_ssl,
                     timeout=self.timeout,
+                    base_url=self.base_url,
                 )
 
                 if auth_result["valid"]:

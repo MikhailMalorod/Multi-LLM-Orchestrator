@@ -47,7 +47,7 @@ class TestGigaChatProviderOAuth2:
 
         # Token should be acquired on first generate() call
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             json={"choices": [{"message": {"content": "Test response"}}]},
         )
@@ -97,7 +97,7 @@ class TestGigaChatProviderOAuth2:
 
         # First generate() - will get token1 (expired)
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             json={"choices": [{"message": {"content": "Response 1"}}]},
         )
@@ -114,7 +114,7 @@ class TestGigaChatProviderOAuth2:
 
         # Second generate() - should refresh token
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             json={"choices": [{"message": {"content": "Response 2"}}]},
         )
@@ -142,7 +142,7 @@ class TestGigaChatProviderGenerate:
 
         # Mock API
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             json={"choices": [{"message": {"content": "Test response"}}]},
         )
@@ -168,7 +168,7 @@ class TestGigaChatProviderGenerate:
 
         # Mock API
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             json={"choices": [{"message": {"content": "Response"}}]},
         )
@@ -197,7 +197,7 @@ class TestGigaChatProviderGenerate:
 
         # Mock API
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             json={"choices": [{"message": {"content": "Response"}}]},
         )
@@ -225,7 +225,7 @@ class TestGigaChatProviderGenerate:
 
         # Mock API - first request returns 401 (token expired during request)
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=401,
             json={"message": "Token expired"},
@@ -240,7 +240,7 @@ class TestGigaChatProviderGenerate:
 
         # Mock API - retry after refresh succeeds
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             json={"choices": [{"message": {"content": "Success after refresh"}}]},
         )
@@ -268,7 +268,7 @@ class TestGigaChatProviderErrors:
         )
 
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=400,
             json={"message": "Invalid request format"},
@@ -291,7 +291,7 @@ class TestGigaChatProviderErrors:
 
         # First 401 triggers refresh
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=401,
             json={"message": "Token expired"},
@@ -306,7 +306,7 @@ class TestGigaChatProviderErrors:
 
         # Retry also returns 401
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=401,
             json={"message": "Authentication failed"},
@@ -328,7 +328,7 @@ class TestGigaChatProviderErrors:
         )
 
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=404,
             json={"message": "Model not found"},
@@ -350,7 +350,7 @@ class TestGigaChatProviderErrors:
         )
 
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=422,
             json={"message": "Validation error"},
@@ -372,7 +372,7 @@ class TestGigaChatProviderErrors:
         )
 
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=429,
             json={"message": "Rate limit exceeded"},
@@ -394,7 +394,7 @@ class TestGigaChatProviderErrors:
         )
 
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=500,
             json={"message": "Internal server error"},
@@ -422,7 +422,7 @@ class TestGigaChatProviderNetworkErrors:
         # Simulate timeout
         httpx_mock.add_exception(
             httpx.TimeoutException("Request timed out"),
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
         )
 
         config = ProviderConfig(name="gigachat", api_key="test_key")
@@ -443,7 +443,7 @@ class TestGigaChatProviderNetworkErrors:
         # Simulate connection error
         httpx_mock.add_exception(
             httpx.ConnectError("Connection failed"),
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
         )
 
         config = ProviderConfig(name="gigachat", api_key="test_key")
@@ -596,7 +596,7 @@ class TestGigaChatProviderStreaming:
             )
 
         httpx_mock.add_callback(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             callback=stream_response,
         )
@@ -631,7 +631,7 @@ class TestGigaChatProviderStreaming:
 
         # First request returns 401 (token expired)
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=401,
             json={"message": "Token expired"},
@@ -652,7 +652,7 @@ class TestGigaChatProviderStreaming:
         ]
         content = "\n".join(sse_lines) + "\n"
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=200,
             headers={"Content-Type": "text/event-stream"},
@@ -694,7 +694,7 @@ class TestGigaChatProviderStreaming:
         ]
         content = "\n".join(sse_lines) + "\n"
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=200,
             headers={"Content-Type": "text/event-stream"},
@@ -737,7 +737,7 @@ class TestGigaChatProviderStreaming:
         ]
         content = "\n".join(sse_lines) + "\n"
         httpx_mock.add_response(
-            url="https://gigachat.devices.sberbank.ru/api/v1/chat/completions",
+            url="https://api.giga.chat/v1/chat/completions",
             method="POST",
             status_code=200,
             headers={"Content-Type": "text/event-stream"},

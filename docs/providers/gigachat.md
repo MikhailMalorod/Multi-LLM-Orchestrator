@@ -6,6 +6,17 @@ GigaChatProvider provides integration with GigaChat (Sber) API, a Russian LLM se
 
 GigaChat is a large language model developed by Sber (Sberbank). The provider supports OAuth2 authentication with automatic token refresh, full parameter support, and comprehensive error handling.
 
+## API Endpoints
+
+По [официальной документации](https://developers.sber.ru/docs/ru/gigachat/api/reference/rest/gigachat-api):
+
+| Назначение | URL |
+|------------|-----|
+| Chat API и прочие REST-методы | `https://api.giga.chat/v1` (задаётся через `base_url` в `ProviderConfig`) |
+| OAuth2 (токен доступа) | `https://ngw.devices.sberbank.ru:9443/api/v2/oauth` (фиксированный, не меняется при миграции) |
+
+С 25.12.2026 старый хост `gigachat.devices.sberbank.ru` перестаёт обрабатывать запросы.
+
 ## Authentication
 
 GigaChat uses OAuth2 authentication with Basic Authorization:
@@ -49,6 +60,7 @@ from orchestrator.providers import ProviderConfig, GigaChatProvider
 config = ProviderConfig(
     name="gigachat",
     api_key="your_authorization_key_here",  # OAuth2 authorization key
+    base_url="https://api.giga.chat/v1",  # optional, это значение по умолчанию
     scope="GIGACHAT_API_PERS",  # or "GIGACHAT_API_CORP"
     model="GigaChat",  # or "GigaChat-Pro", "GigaChat-Plus"
     timeout=30.0,

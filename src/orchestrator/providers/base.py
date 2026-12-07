@@ -43,7 +43,7 @@ class ProviderConfig(BaseModel):
         config = ProviderConfig(
             name="gigachat-prod",
             api_key="your_api_key_here",
-            base_url="https://gigachat.devices.sberbank.ru/api/v1",
+            base_url="https://api.giga.chat/v1",
             timeout=60,
             max_retries=3,
             model="GigaChat-2-Pro"

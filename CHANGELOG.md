@@ -5,6 +5,12 @@ All notable changes to Multi-LLM Orchestrator will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **GigaChat API base URL**: default `base_url` updated to `https://api.giga.chat/v1` (migration from `gigachat.devices.sberbank.ru`; old host stops working 2026-12-25 per Sber). OAuth endpoint `https://ngw.devices.sberbank.ru:9443/api/v2/oauth` is unchanged. `GigaChatValidator` and `validate_api_key()` accept optional `base_url` override.
+
 ## [0.9.1] - 2026-02-02
 
 ### Fixed
